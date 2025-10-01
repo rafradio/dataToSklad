@@ -5,17 +5,19 @@ import codecs
 import time
 import csv
 
-file_path = 'emails.csv'
+file_path = 'emails1.csv'
 data = []
 with open(file_path, 'r', newline='') as csvfile:
-    csv_reader = csv.reader(csvfile)
+    csv_reader = csv.reader(csvfile, delimiter=';')
     for row in csv_reader:
-        data.append('\t'.join(row))
-        print('\t'.join(row))
+        data.append(row)
+        print(row)
+        # print('\t'.join(row))
 
 
 for row in data:
-    new_directory = r"C:\Users\ASUS\Downloads\main-sklad-3" 
+    # new_directory = r"C:\Users\ASUS\Downloads\main-sklad-3" 
+    new_directory = "/var/www/sklad-app"
 
     try:
         os.chdir(new_directory)
@@ -25,7 +27,7 @@ for row in data:
     except Exception as e:
         print(f"An error occurred: {e}")
 
-    started_str = row
+    started_str = row[2]
     at_index = started_str.find('@')
 
     if at_index != -1:
@@ -40,26 +42,28 @@ for row in data:
         encoding='utf8'
     )
 
+    surname = row[0].strip() + '\n'
     process.stdin.write(surname)
     process.stdin.flush()
     time.sleep(0.3)
     # output1 = process.stdout.readline().strip()
     # print(f"Child output 1: {output1}")
 
-    process.stdin.write(surname)
+    name = row[1].strip() + '\n'
+    process.stdin.write(name)
     process.stdin.flush()
     time.sleep(0.3)
 
-    email = started_str + '\n'
+    email = row[2].strip() + '\n'
     process.stdin.write(email)
     process.stdin.flush()
     time.sleep(0.3)
 
-    process.stdin.write("1234567\n")
+    process.stdin.write("1QAzxsw2@\n")
     process.stdin.flush()
     time.sleep(0.3)
 
-    process.stdin.write("1007\n")
+    process.stdin.write("1002\n")
     process.stdin.flush()
     time.sleep(0.3)
 
