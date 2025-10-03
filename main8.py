@@ -25,11 +25,17 @@ def run_artisan_with_five_inputs():
             text=True,
             encoding='utf-8',      # ← КЛЮЧЕВОЙ ПАРАМЕТР
             errors='replace',
-            cwd=r"C:\Users\ASUS\Downloads\main-sklad-3"  # ← можно заменить на абсолютный путь при необходимости
+            cwd="/var/www/sklad-app"  # ← можно заменить на абсолютный путь при необходимости
         )
 
         # Передаём ответы в stdin и ждём завершения
         stdout, stderr = process.communicate(input=input_data)
+
+        print(f"Код возврата: {process.returncode}")
+        print("\n--- STDOUT ---")
+        print(stdout)
+        print("\n--- STDERR ---")
+        print(stderr)
 
         # Обработка результата
         if process.returncode == 0:
